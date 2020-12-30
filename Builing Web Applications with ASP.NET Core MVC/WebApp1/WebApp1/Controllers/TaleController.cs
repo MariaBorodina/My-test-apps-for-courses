@@ -20,6 +20,7 @@ namespace WebApp1.Controllers
 
         public ViewResult List()
         {
+            ViewBag.Title = "Lots of tales";
             ViewBag.CurrentCategory = _categoryRepository.GetCategory(1);
             return View(_taleRepository.GetAllTales());
         }
