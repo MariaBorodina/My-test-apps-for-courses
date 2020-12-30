@@ -1,0 +1,22 @@
+﻿@model IEnumerable<Tale>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Lots of tales</title>
+</head>
+
+<body>
+    <label>Current Category: </label> <label style="font-size:18pt; font-weight:bold; font-family:'Copperplate Gothic'">
+    @ViewBag.CurrentCategory.Name</label>
+    <h3>@ViewBag.CurrentCategory.Description</h3>
+    @foreach (var tale in Model)
+    {
+        <div>
+            <h2>@tale.Name</h2>
+            <h3>@tale.Price.ToString("c")</h3>
+            <h4>@tale.ShortDescription</h4>
+        </div>
+    }
+</body>
+</html>

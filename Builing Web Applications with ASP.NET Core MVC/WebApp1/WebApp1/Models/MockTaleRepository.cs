@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace WebApp1.Models
+{
+    public class MockTaleRepository : ITaleRepository
+    {
+        private List<Tale> _tales;
+
+        public MockTaleRepository()
+        {
+            var categRep = new MockCategoryRepository();
+
+            _tales = new List<Tale>()
+            {
+                new Tale { Id = 1, Name = "Tale1", Price = 0.2M, ShortDescription = "tale 1 description", Category = categRep.GetCategory(1)},
+                new Tale { Id = 2, Name = "Tale2", Price = 1.3M, ShortDescription = "tale 2 description", Category = categRep.GetCategory(2)},
+                new Tale { Id = 3, Name = "Tale3", Price = 0.5M, ShortDescription = "tale 3 description", Category = categRep.GetCategory(2)},
+                new Tale { Id = 4, Name = "Tale4", Price = 1.9M, ShortDescription = "tale 4 description", Category = categRep.GetCategory(3)},
+            };
+        }
+
+        public IEnumerable<Tale> GetAllTales()
+        {
+            return _tales;
+        }
+
+        public Tale GetTale(int id)
+        {
+            return _tales.FirstOrDefault(c => c.Id == id);
+        }
+    }
+}
