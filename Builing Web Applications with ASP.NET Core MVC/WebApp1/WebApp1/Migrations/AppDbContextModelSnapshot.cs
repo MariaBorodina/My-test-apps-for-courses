@@ -96,6 +96,7 @@ namespace WebApp1.Migrations
                             Id = 1,
                             CategoryId = 1,
                             ImageThumbnailUrl = "/Images/baby-alpaca-thumb.jpg",
+                            ImageUrl = "/Images/baby-alpaca.jpg",
                             Name = "Tale1",
                             Price = 0.2m,
                             ShortDescription = "tale 1 description"
@@ -105,6 +106,7 @@ namespace WebApp1.Migrations
                             Id = 2,
                             CategoryId = 2,
                             ImageThumbnailUrl = "/Images/chicken-thumb.jpg",
+                            ImageUrl = "/Images/chicken.jpg",
                             Name = "Tale2",
                             Price = 1.3m,
                             ShortDescription = "tale 2 description"
@@ -114,6 +116,7 @@ namespace WebApp1.Migrations
                             Id = 3,
                             CategoryId = 2,
                             ImageThumbnailUrl = "/Images/husky-puppy-thumb.jpg",
+                            ImageUrl = "/Images/husky-puppy.jpg",
                             Name = "Tale3",
                             Price = 0.5m,
                             ShortDescription = "tale 3 description"
@@ -123,6 +126,7 @@ namespace WebApp1.Migrations
                             Id = 4,
                             CategoryId = 3,
                             ImageThumbnailUrl = "/Images/spitz-puppy-thumb.jpg",
+                            ImageUrl = "/Images/spitz-puppy.jpg",
                             Name = "Tale4",
                             Price = 1.9m,
                             ShortDescription = "tale 4 description"

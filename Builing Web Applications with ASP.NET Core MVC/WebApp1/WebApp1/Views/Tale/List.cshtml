@@ -10,7 +10,9 @@
                 <img src="@tale.ImageThumbnailUrl" alt="@tale.Id" />
                 <div class="caption">
                     <h3 class="pull-right">@tale.Price.ToString("c")</h3>
-                    <h3>@tale.Name</h3>
+                    <h3>
+                        <a asp-controller="Tale" asp-action="Details" asp-route-id="@tale.Id">@tale.Name</a>
+                    </h3>
                     <p>@tale.ShortDescription</p>
                 </div>
             </div>

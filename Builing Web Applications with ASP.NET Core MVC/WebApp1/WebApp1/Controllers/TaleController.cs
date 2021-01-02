@@ -24,5 +24,14 @@ namespace WebApp1.Controllers
             ViewBag.CurrentCategory = _categoryRepository.GetCategory(1);
             return View(_taleRepository.GetAllTales());
         }
+
+        public IActionResult Details(int id)
+        {
+            var tale = _taleRepository.GetTale(id);
+            if (tale == null)
+                return NotFound();
+
+            return View(tale);
+        }
     }
 }
