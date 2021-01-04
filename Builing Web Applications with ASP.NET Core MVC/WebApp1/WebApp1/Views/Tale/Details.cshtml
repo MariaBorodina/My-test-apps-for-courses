@@ -4,17 +4,18 @@
     ViewData["Title"] = "Details";
 }
 
-<h2>@Model.Name</h2>
-
-<div class="thumbnail">
-    <img src="@Model.ImageUrl" alt="@Model.Name" >
-    <div class="caption-full">
-        <h3 class="pull-right">@Model.Price.ToString("c")</h3>
-        <h3>@Model.Name</h3>
-        <h4>@Model.ShortDescription</h4>
-        <p>@Model.LongDescription</p>
+<h2 class="col-lg-offset-1">@Model.Name</h2>
+<div class="row">
+    <div class="thumbnail col-lg-6 col-lg-push-1">
+        <img src="@Model.ImageUrl" alt="@Model.Name">
+        <div class="caption-full">
+            <h3 class="pull-right col-lg-offset-1">@Model.Price.ToString("c")</h3>
+            <h3>@Model.Name</h3>
+            <h4>@Model.ShortDescription</h4>
+            <p>@Model.LongDescription</p>
+        </div>
     </div>
 </div>
-<div>
+<div class="col-lg-offset-1">
     <a asp-action="List">Back to List</a>
 </div>
