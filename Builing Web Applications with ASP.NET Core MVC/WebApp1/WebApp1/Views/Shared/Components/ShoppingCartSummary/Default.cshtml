@@ -1,0 +1,11 @@
+﻿@model ShoppingCartViewModel
+
+@if(Model.Count >= 0)
+{
+    <li>
+        <a asp-controller="ShoppingCart" asp-action="List" >
+            <span class="glyphicon glyphicon-shopping-cart"></span>
+            <span id="cart-status">@Model.Count</span>
+        </a>
+    </li>
+}

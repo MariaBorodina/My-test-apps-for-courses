@@ -5,6 +5,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Migrations\20210104161103_AddedShoppingCart.cs" />
+    <Compile Remove="Migrations\20210104161103_AddedShoppingCart.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\lib\twitter-bootstrap\css\bootstrap-theme.css" />
     <None Include="wwwroot\lib\twitter-bootstrap\css\bootstrap-theme.css.map" />
     <None Include="wwwroot\lib\twitter-bootstrap\css\bootstrap-theme.min.css" />

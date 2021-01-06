@@ -10,6 +10,7 @@ namespace WebApp1.Models
 
         public DbSet<Tale> Tales { get; set; }
         public DbSet<Category> Categories { get; set; }
+        public DbSet<ShoppingCart> ShoppingCarts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) 
         {
