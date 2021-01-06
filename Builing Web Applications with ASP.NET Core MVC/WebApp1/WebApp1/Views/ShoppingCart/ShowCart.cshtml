@@ -1,0 +1,19 @@
+﻿@model ShoppingCart
+
+<h2 class="col-md-offset-1">Shopping cart:</h2>
+
+<table class="col-lg-offset-1">
+    @foreach (var item in Model.Items)
+    {
+    <tr>
+        <td class="col-lg-2">@item.Tale.Name</td>
+        <td class="col-lg-2">@item.Quantity</td>
+        <td class="col-lg-2">@item.Tale.Price</td>
+    </tr>
+    }
+</table>
+
+<div class="col-lg-offset-1">
+    <label class="col-lg-3">Total: </label>
+    <label class="col-lg-2">@Model.Total</label>
+</div>

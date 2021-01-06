@@ -24,6 +24,13 @@ namespace WebApp1.Models
 
         public List<ShoppingCartItem> Items { get; set; } = new List<ShoppingCartItem>();
 
+        public static ShoppingCart GetCart(IServiceProvider services)
+        {
+            var repo = (IShoppingCartRepository)services.GetService(typeof(IShoppingCartRepository));
+            return repo.GetCart();
+        }
+
+
         public void AddToCart(Tale tale)
         {
             var item = Items.FirstOrDefault(i => i.TaleId == tale.Id);

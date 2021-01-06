@@ -26,8 +26,12 @@ namespace WebApp1.Controllers
 
             _shoppingCartRepository.AddToCart(tale);
 
-            return RedirectToAction(controllerName: "Tale", actionName:"List");
+            return RedirectToAction(actionName: "ShowCart");
+        }
 
+        public ViewResult ShowCart()
+        {
+            return View(_shoppingCartRepository.GetCart());
         }
     }
 }

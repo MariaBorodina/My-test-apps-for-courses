@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Linq;
 
 namespace WebApp1.Models
@@ -15,8 +16,9 @@ namespace WebApp1.Models
         public void AddToCart(Tale tale)
         {
             var cart = GetCart();
-
             cart.AddToCart(tale);
+
+            _context.SaveChanges();
         }
 
         public void ClearCart()
@@ -26,12 +28,13 @@ namespace WebApp1.Models
 
         public ShoppingCart GetCart()
         {
-            var cart = _context.ShoppingCarts.FirstOrDefault();
+            var cart = _context.ShoppingCarts.Include(shc => shc.Items).ThenInclude(item => item.Tale).FirstOrDefault();
 
             if (cart == null)
             {
                 cart = new ShoppingCart();
                 _context.ShoppingCarts.Add(cart);
+                _context.SaveChanges();
             }
 
             return cart;
