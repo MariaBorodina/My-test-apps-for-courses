@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Linq;
 
@@ -7,37 +9,59 @@ namespace WebApp1.Models
     public class ShoppingCartRepository : IShoppingCartRepository
     {
         private readonly AppDbContext _context;
+        public IHttpContextAccessor _httpContextAccessor { get; set; }
+        private ShoppingCart _cart;
 
-        public ShoppingCartRepository(AppDbContext appDbContext)
+        public ShoppingCartRepository(AppDbContext appDbContext, IHttpContextAccessor httpContextAccessor)
         {
             _context = appDbContext;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public void AddToCart(Tale tale)
         {
-            var cart = GetCart();
-            cart.AddToCart(tale);
+            _cart ??= GetCurrentCart();
+
+            _cart.AddToCart(tale);
 
             _context.SaveChanges();
         }
 
         public void ClearCart()
         {
-            throw new NotImplementedException();
+            _cart ??= GetCurrentCart();
+            _cart.Items.Clear();
+            _context.SaveChanges();
         }
 
-        public ShoppingCart GetCart()
+        public ShoppingCart GetCart(string cartId)
         {
-            var cart = _context.ShoppingCarts.Include(shc => shc.Items).ThenInclude(item => item.Tale).FirstOrDefault();
+            if (_cart?.CartSessionId == cartId)
+                return _cart;
 
-            if (cart == null)
+            _cart = _context.ShoppingCarts
+                .Include(shc => shc.Items)
+                    .ThenInclude(item => item.Tale)
+                .FirstOrDefault(cart => cart.CartSessionId == cartId);
+
+            if (_cart == null)
             {
-                cart = new ShoppingCart();
-                _context.ShoppingCarts.Add(cart);
+                _cart = new ShoppingCart() { CartSessionId = cartId };
+                _context.ShoppingCarts.Add(_cart);
                 _context.SaveChanges();
             }
 
-            return cart;
+            return _cart;
+        }
+
+        public ShoppingCart GetCurrentCart()
+        {
+            ISession session = _httpContextAccessor.HttpContext.Session;
+
+            string cartId = session.GetString("CartId") ?? Guid.NewGuid().ToString();
+            session.SetString("CartId", cartId);
+
+            return GetCart(cartId);
         }
     }
 }

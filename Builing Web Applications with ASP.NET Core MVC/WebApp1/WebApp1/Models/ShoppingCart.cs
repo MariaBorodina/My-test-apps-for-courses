@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace WebApp1.Models
 {
     public class ShoppingCart
     {
         public int Id { get; set; }
+        public string CartSessionId { get; set; }
 
         [NotMapped]
         public decimal Total
@@ -23,12 +22,6 @@ namespace WebApp1.Models
         }
 
         public List<ShoppingCartItem> Items { get; set; } = new List<ShoppingCartItem>();
-
-        public static ShoppingCart GetCart(IServiceProvider services)
-        {
-            var repo = (IShoppingCartRepository)services.GetService(typeof(IShoppingCartRepository));
-            return repo.GetCart();
-        }
 
 
         public void AddToCart(Tale tale)

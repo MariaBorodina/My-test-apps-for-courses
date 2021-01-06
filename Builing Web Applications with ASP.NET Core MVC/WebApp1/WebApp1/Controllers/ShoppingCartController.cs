@@ -31,7 +31,7 @@ namespace WebApp1.Controllers
 
         public ViewResult ShowCart()
         {
-            return View(_shoppingCartRepository.GetCart());
+            return View(_shoppingCartRepository.GetCurrentCart());
         }
     }
 }

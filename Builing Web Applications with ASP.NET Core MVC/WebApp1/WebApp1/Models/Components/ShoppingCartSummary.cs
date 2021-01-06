@@ -5,16 +5,17 @@ namespace WebApp1.Models.Components
 {
     public class ShoppingCartSummary : ViewComponent
     {
-        private readonly ShoppingCart _shoppingCart;
+        private readonly IShoppingCartRepository _shoppingCartRepository;
 
-        public ShoppingCartSummary(ShoppingCart shoppingCart)
+        public ShoppingCartSummary(IShoppingCartRepository shoppingCartRepository)
         {
-            _shoppingCart = shoppingCart;
+            _shoppingCartRepository = shoppingCartRepository;
         }
 
         public IViewComponentResult Invoke()
         {
-            return View(new ShoppingCartViewModel() { Count = _shoppingCart.Count, Total = _shoppingCart.Total });
+            var cart = _shoppingCartRepository.GetCurrentCart();
+            return View(new ShoppingCartViewModel() { Count = cart.Count, Total = cart.Total });
         }
     }
 }
