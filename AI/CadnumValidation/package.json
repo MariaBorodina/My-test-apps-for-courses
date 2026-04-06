@@ -1,0 +1,8 @@
+{
+  "name": "cadnum-validation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node components/cadastral-address-lookup/dadata-mock-self-test.mjs"
+  }
+}

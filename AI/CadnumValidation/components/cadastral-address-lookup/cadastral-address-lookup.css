@@ -1,0 +1,24 @@
+/* Дополнения к Bootstrap 2; цвета и типографика — из bootstrap.min.css */
+
+.cadastral-address-lookup {
+  margin-bottom: 1em;
+}
+
+.cadastral-address-lookup .cadastral-address-lookup__title {
+  margin-bottom: 0.5em;
+}
+
+.cadastral-address-lookup .cadastral-address-lookup__hint {
+  color: #666;
+  font-size: 12px;
+  margin-bottom: 1em;
+}
+
+.cadastral-address-lookup .cadastral-address-lookup__cadastral-row {
+  margin-top: 0.75em;
+}
+
+.cadastral-address-lookup .cadastral-address-lookup__cadastral-label {
+  font-weight: bold;
+  margin-bottom: 0.25em;
+}

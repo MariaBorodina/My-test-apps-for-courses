@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Кадастровые номера — подсказка адреса (mock)</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.2.2/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./cadastral-address-lookup.css" />
+  </head>
+  <body>
+    <div class="container" style="margin-top: 24px">
+      <!-- Фрагмент для встраивания: скопируйте #cadastral-address-lookup-root и подключите те же скрипты/стили -->
+      <div id="cadastral-address-lookup-root" class="cadastral-address-lookup">
+        <h3 class="cadastral-address-lookup__title">Адрес и кадастровые номера</h3>
+        <p class="cadastral-address-lookup__hint">
+          Начните вводить адрес и выберите вариант из списка (сейчас используется mock вместо dadata.ru).
+        </p>
+
+        <div class="control-group">
+          <label class="control-label" for="cadastral-address-input">Адрес</label>
+          <div class="controls">
+            <input
+              type="text"
+              id="cadastral-address-input"
+              class="input-xlarge"
+              placeholder="Например: Тверская"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="cadastral-address-lookup__cadastral-row control-group">
+          <label class="control-label">Кадастровый номер объекта недвижимости</label>
+          <div class="controls">
+            <input
+              type="text"
+              class="input-xlarge"
+              readonly="readonly"
+              data-bind="value: cadastralObject"
+              placeholder="—"
+            />
+          </div>
+        </div>
+
+        <div class="cadastral-address-lookup__cadastral-row control-group">
+          <label class="control-label">Кадастровый номер земельного участка</label>
+          <div class="controls">
+            <input
+              type="text"
+              class="input-xlarge"
+              readonly="readonly"
+              data-bind="value: cadastralLand"
+              placeholder="—"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/2.2.2/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-min.js"></script>
+    <script type="module" src="./cadastral-address-lookup-app.js"></script>
+  </body>
+</html>
