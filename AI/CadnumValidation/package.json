@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node components/cadastral-address-lookup/dadata-mock-self-test.mjs"
+    "test": "node components/cadastral-address-lookup/dadata-mock-self-test.mjs && node Test/components/cadastral-address-lookup/cadastral-address-lookup.html_tests.js",
+    "test:form-fields": "node Test/components/cadastral-address-lookup/cadastral-address-lookup.html_tests.js"
   }
 }
